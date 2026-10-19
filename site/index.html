@@ -302,6 +302,9 @@ const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4)
 const fmt=d=>d?new Date(String(d).slice(0,10)+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}):"";
 const ageDays=d=>d?(Date.now()-new Date(d))/DAY:999;
 function ago(d){const a=ageDays(d);if(a<1)return"aujourd'hui";if(a<2)return"hier";if(a<30)return"il y a "+Math.round(a)+" j";if(a<365)return"il y a "+Math.round(a/30)+" mois";return fmt(d)}
+// Articles that the old fusion rule caught by mistake (share buybacks, "reprend", traffic news).
+const NOISE=/rachat d.actions|rachete .*actions|programme de rachat|\btrafic\b|reprise (des operations|du travail|des cours)|metro (supply chain|express)/, FUSION=/\b(fusion|rapprochement|rachat|rachete|acquisition|acquiert|reprise (partielle |totale )?(de|d'|des|du|par)|opa (sur|de|amicale|hostile))\b/;
+function noise(s){const t=norm(s.title);return NOISE.test(t)||(s.category==="fusion"&&!FUSION.test(t))}
 const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/&amp;/g,"&")
   .replace(/\(.*?\)/g," ").replace(/\b(sa|sas|sasu|sarl|se|scop|groupe|group|holding|inc|ltd|gmbh|the)\b/g," ").replace(/[^a-z0-9&]+/g," ").trim();
 const de=n=>/^[aeiouyhàâéèêîôûAEIOUYHÀÂÉÈÊÎÔÛ]/.test(String(n||""))?"d'"+n:"de "+n;
@@ -359,7 +362,7 @@ function sigPts(s){const a=ageDays(s.date),k=a<=30?1:a<=90?.75:a<=180?.45:0, ai=
 function accFor(name){const n=norm(name);return accounts.find(a=>norm(a.name)===n)||null}
 function buildOpps(){
   const by=new Map();
-  for(const s of signals){if(s.status==="dropped"||s.kind==="alumni"||(s.auto&&!s.category&&!(s.ai&&s.ai.verdict)&&!s.why))continue;const a=s.account_id?accounts.find(x=>x.id===s.account_id):accFor(s.company);if(!a)continue;
+  for(const s of signals){if(s.status==="dropped"||s.kind==="alumni"||(s.auto&&!s.category&&!(s.ai&&s.ai.verdict)&&!s.why)||noise(s))continue;const a=s.account_id?accounts.find(x=>x.id===s.account_id):accFor(s.company);if(!a)continue;
     if(!by.has(a.id))by.set(a.id,[]);by.get(a.id).push(s)}
   const out=[];
   for(const a of accounts){
