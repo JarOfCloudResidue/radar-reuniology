@@ -27,14 +27,14 @@ UA = "Mozilla/5.0 (RadarReuniology; veille presse)"
 RULES = [
     (r"\b(nomm[ée]e?s?|nomination|prend la (tete|direction|presidence)|devient (directeur|directrice|president|pdg|dg)|succede)\b.*\b(directeur general|directrice generale|dg|pdg|ceo|drh|ressources humaines|comex|comite executif|directoire|president)", "fort", "dirigeant"),
     (r"\b(directeur general|directrice generale|dg|pdg|ceo|drh)\b.*\b(nomm[ée]e?|nomination|arrive|rejoint)\b", "fort", "dirigeant"),
-    (r"\b(fusion|rapprochement|rachat|rachete|acquisition|acquiert|reprise (partielle |totale )?(de|d'|des|du|par)|opa (sur|de|amicale|hostile))\b", "fort", "fusion"),
+    (r"\b(fusion|rapprochement|rachat|rachete|acquisition|acquiert|reprise (partielle |totale )?(des activites|de l.activite|par)|opa (sur|de|amicale|hostile))\b", "fort", "fusion"),
     (r"\b(reorganisation|restructuration|pse|plan social|plan de transformation|transformation)\b", "moyen", "reorg"),
     (r"\b(plan strategique|feuille de route|plan 20[23]\d)\b", "moyen", "plan"),
     (r"\b(nouveau siege|demenage|flex office|teletravail|travail hybride|accord d'entreprise|qvct|qualite de vie au travail)\b", "moyen", "travail"),
     (r"\b(comex|comite executif|comite de direction|codir)\b", "moyen", "dirigeant"),
 ]
 # Rachats d'actions et infos trafic : du bruit, jamais une occasion.
-NOISE = r"rachat d.actions|rachete .*actions|programme de rachat|\btrafic\b|reprise (des operations|du travail|des cours)|metro (supply chain|express)"
+NOISE = r"rachat d.actions|rachete .*actions|programme de rachat|\btrafic\b|reprise (des operations|du travail|des cours)|metro (supply chain|express)|attribution de marche|alice weidel|\bl.afd (veut|allemande)| - \d\d/\d\d$"
 TEXT = {
     "dirigeant": ("Changement à la tête de l'entreprise : un nouveau dirigeant revoit souvent ses instances.", "Féliciter la personne nommée et proposer un check-up du CODIR à 100 jours."),
     "fusion": ("Fusion ou rachat : deux organisations doivent apprendre à se réunir ensemble.", "Proposer un format de réunions d'intégration et des règles du jeu communes."),
