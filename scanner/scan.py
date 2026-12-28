@@ -34,7 +34,7 @@ RULES = [
     (r"\b(comex|comite executif|comite de direction|codir)\b", "moyen", "dirigeant"),
 ]
 # Rachats d'actions et infos trafic : du bruit, jamais une occasion.
-NOISE = r"rachat d.actions|rachat.vente actions|declaration mensuelle|lidl rachete|mgen renewables|rachete .*actions|programme de rachat|\btrafic\b|reprise (des operations|du travail|des cours)|metro (supply chain|express)|attribution de marche|alice weidel|\bl.afd (veut|allemande)| - \d\d/\d\d$"
+NOISE = r"rachat d.actions|rachat.vente actions|declaration mensuelle|lidl rachete|mgen renewables|rachete .*actions|programme de rachat|\btrafic\b|reprise (des operations|du travail|des cours)|metro (supply chain|express|performance glass)|attribution de marche|alice weidel|\bl.afd (veut|allemande)| - \d\d/\d\d$"
 TEXT = {
     "dirigeant": ("Changement à la tête de l'entreprise : un nouveau dirigeant revoit souvent ses instances.", "Féliciter la personne nommée et proposer un check-up du CODIR à 100 jours."),
     "fusion": ("Fusion ou rachat : deux organisations doivent apprendre à se réunir ensemble.", "Proposer un format de réunions d'intégration et des règles du jeu communes."),
